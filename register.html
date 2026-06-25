@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect with Me 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS TEMA TKJ GIRLY --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #FFFDF0;
+            color: #5D4E6D;
+            overflow-x: hidden;
+        }
+
+        .ticker-wrap {
+            width: 100%;
+            background: #FFB7B2;
+            overflow: hidden;
+            padding: 8px 0;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        .ticker-item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        @keyframes marquee {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 253, 240, 0.85);
+            position: fixed;
+            top: 35px;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            border-bottom: 2px dashed #FFC6FF;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #FF8FAB;
+            letter-spacing: 0.5px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links li a {
+            color: #5D4E6D;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #FF8FAB;
+        }
+        .btn-reg {
+            background: #FF8FAB;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white !important;
+        }
+
+        .content-wrapper {
+            padding: 160px 8% 60px;
+            min-height: calc(100vh - 60px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: #FF8FAB;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            max-width: 600px;
+            color: #7A6F87;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .cute-form-container {
+            background: #ffffff;
+            border: 2px solid #FFC6FF;
+            border-radius: 25px;
+            padding: 35px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 0px #FFC6FF;
+        }
+
+        .cute-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cute-form input, .cute-form select {
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #FFF0F5;
+            background: #FFFDF0;
+            color: #5D4E6D;
+            font-size: 0.95rem;
+            transition: 0.3s ease;
+        }
+
+        .cute-form input:focus, .cute-form select:focus {
+            outline: none;
+            border-color: #FF8FAB;
+            background: #fff;
+        }
+
+        .submit-btn {
+            background: #FF8FAB;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 143, 171, 0.4);
+            transition: 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            background: #FF7096;
+        }
+
+        #feedbackMsg {
+            margin-top: 25px;
+            font-weight: 600;
+            color: #FF7096;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.85rem;
+            color: #A397B4;
+            background: #FFFEEA;
+            border-top: 1px solid rgba(255, 198, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h2 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .cute-form-container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">🌸 Leaving a message is a sign of friendship...</span>
+            <span class="ticker-item">✨ Drop your trace below and let's be mutuals!</span>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">🌸NazZuwa</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cv.html">My CV</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="register.html" class="active btn-reg">Join Class</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-wrapper">
+        <h2>Drop Your Trace Here! 🎀</h2>
+        <p class="subtitle">Hit me up if you want to collaborate on a tech project, ask questions about my TKJ journey, or simply want to say hi!</p>
+
+        <div class="cute-form-container">
+            <form id="guestbookForm" class="cute-form">
+                <input type="text" id="visitorName" placeholder="Your sweet name" required>
+                <input type="email" id="visitorEmail" placeholder="Active email address" required>
+                <select id="connectReason" required>
+                    <option value="">Why are you connecting? ✨</option>
+                    <option value="Collab">Want to collaborate 🤝</option>
+                    <option value="TKJ Q&A">Just asking about TKJ 💻</option>
+                    <option value="Mutuals">Want to be mutuals/friends 🌸</option>
+                </select>
+                <button type="submit" class="submit-btn">Submit Information ✨</button>
+            </form>
+            <div id="feedbackMsg"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('guestbookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('visitorName').value;
+            const reason = document.getElementById('connectReason').value;
+            const feedback = document.getElementById('feedbackMsg');
+
+            // Simpan ke Local Storage browser pengunjung secara aman
+            const submission = {
+                name: name,
+                reason: reason,
+                date: new Date().toLocaleString()
+            };
+            
+            let allSubmissions = JSON.parse(localStorage.getItem('nazwaGuestbook')) || [];
+            allSubmissions.push(submission);
+            localStorage.setItem('nazwaGuestbook', JSON.stringify(allSubmissions));
+
+            // Tampilkan notifikasi sukses gemas
+            feedback.innerHTML = `Yay, ${name}! 💕 Thanks for dropping by. I've received your request to "${reason}". Let's connect soon!`;
+            
+            document.getElementById('guestbookForm').reset();
+        });
+    </script>
+
+    <footer>
+        <p>&copy; 2026 NazZuwa. Built with love and high bandwidth.</p>
+    </footer>
+
+</body>
+</html>

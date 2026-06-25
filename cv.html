@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS TEMA TKJ GIRLY (PINK & SOFT YELLOW) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #FFFDF0; /* Soft Yellow Background */
+            color: #5D4E6D; /* Warna teks ungu gelap pastel agar kontras */
+            overflow-x: hidden;
+        }
+
+        /* Running Text Merah Muda Gemas */
+        .ticker-wrap {
+            width: 100%;
+            background: #FFB7B2; /* Pastel Pink */
+            overflow: hidden;
+            padding: 8px 0;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        .ticker-item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        @keyframes marquee {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 253, 240, 0.85);
+            position: fixed;
+            top: 35px;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            border-bottom: 2px dashed #FFC6FF;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #FF8FAB;
+            letter-spacing: 0.5px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links li a {
+            color: #5D4E6D;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #FF8FAB;
+        }
+        .btn-reg {
+            background: #FF8FAB;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white !important;
+            transition: 0.3s ease;
+        }
+        .btn-reg:hover {
+            background: #FF7096;
+            box-shadow: 0 4px 10px rgba(255, 143, 171, 0.4);
+        }
+
+        /* Layout Konten Halaman CV */
+        .content-wrapper {
+            padding: 160px 8% 60px;
+            min-height: calc(100vh - 60px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: #FF8FAB;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #7A6F87;
+            margin-bottom: 30px;
+        }
+
+        /* Profile Photo Space & Name */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .photo-container {
+            width: 180px;
+            height: 180px;
+            background-color: #FFF0F5;
+            border: 4px dashed #FFC6FF;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 198, 255, 0.4);
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-placeholder {
+            font-size: 0.85rem;
+            color: #FF8FAB;
+            font-weight: 600;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FF8FAB;
+            text-shadow: 1px 1px 0px #FFF;
+        }
+
+        /* Card Style untuk data CV */
+        .card-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .cute-card {
+            background: #ffffff;
+            border: 2px solid #FFC6FF;
+            border-radius: 20px;
+            padding: 25px;
+            width: 320px;
+            text-align: left;
+            box-shadow: 0 8px 0px #FFC6FF; /* Efek pop-out lucu */
+            transition: 0.2s ease;
+        }
+
+        .cute-card:hover {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0px #FFC6FF;
+        }
+
+        .cute-card h3 {
+            color: #FF8FAB;
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            border-bottom: 2px dashed #FFF0F5;
+            padding-bottom: 5px;
+        }
+
+        .cute-card p {
+            color: #5D4E6D;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .cute-card ul {
+            list-style-type: '✨ ';
+            margin-left: 18px;
+            color: #5D4E6D;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .cute-card ul li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.85rem;
+            color: #A397B4;
+            background: #FFFEEA;
+            border-top: 1px solid rgba(255, 198, 255, 0.3);
+        }
+
+        /* Responsif untuk HP */
+        @media (max-width: 768px) {
+            h2 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .cute-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">⚡ High speed connection, low key vibes.</span>
+            <span class="ticker-item">🌸 Keep learning, keep networking!</span>
+            <span class="ticker-item">💻 Winbox & Cisco Packet Tracer Mode: ON!</span>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">🌸NazZuwa</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cv.html" class="active">My CV</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="register.html" class="btn-reg">Join Class</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-wrapper">
+        <h2>About Me 📄</h2>
+        <p class="subtitle">A complete look into my high school life, tech skills, and experiences!</p>
+        
+        <div class="profile-section">
+            <div class="photo-container">
+                <img src="nzu.jpg" alt="Nazwa Amelia" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="photo-placeholder" style="display: none;">Put your cute photo here! 🌸</div>
+            </div>
+            <div class="profile-name">Nazwa Amelia</div>
+        </div>
+
+        <div class="card-container">
+            <div class="cute-card">
+                <h3>Personal Data ✨</h3>
+                <p><strong>Place, Date of Birth:</strong><br>Bogor, February 20, 2009</p>
+                <p><strong>Gender:</strong> Female</p>
+                <p><strong>Religion:</strong> Islam</p>
+                <p><strong>Phone Number:</strong><br>+62 818-8287-5347</p>
+                <p><strong>Address:</strong><br>Muara No.14, RT06/RW08, Pasir Jaya, Bogor Barat, Kota Bogor</p>
+            </div>
+
+            <div class="cute-card">
+                <h3>Education 🏫</h3>
+                <p><strong>Elementary School:</strong><br>SD Negeri Cikaret 1 (2017-2021)</p>
+                <p><strong>Junior High School:</strong><br>SMP ISLAM AL MUSTARIH (2021-2024)</p>
+                <p><strong>Vocational High School:</strong><br>SMK NEGERI 3 BOGOR (2024-2027)</p>
+            </div>
+
+            <div class="cute-card">
+                <h3>Skills 🔌</h3>
+                <ul>
+                    <li>Managing and configuring computer networks such as LAN, WLAN, Mikrotik routers, and Switches</li>
+                    <li>Operating network design software like Cisco packet tracer and Winbox</li>
+                    <li>Proficient in microsoft office for administrative tasks</li>
+                </ul>
+            </div>
+
+            <div class="cute-card">
+                <h3>Experience 🛠️</h3>
+                <ul>
+                    <li>Worked on network topology projects using Cisco packet tracer</li>
+                    <li>Built basic, functional websites using HTML code</li>
+                    <li>Handled local area network (LAN) installations in the school laboratory</li>
+                </ul>
+            </div>
+
+            <div class="cute-card">
+                <h3>Interests 💗</h3>
+                <ul>
+                    <li>Computer network & troubleshooting</li>
+                    <li>Web design</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NazZuwa. Built with love and high bandwidth.</p>
+    </footer>
+
+</body>
+</html>

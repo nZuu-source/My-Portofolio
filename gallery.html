@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKJ Lab Gallery 📸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS TEMA TKJ GIRLY (PINK & SOFT YELLOW) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #FFFDF0; /* Soft Yellow Background */
+            color: #5D4E6D;
+            overflow-x: hidden;
+        }
+
+        /* Running Text Merah Muda Gemas */
+        .ticker-wrap {
+            width: 100%;
+            background: #FFB7B2;
+            overflow: hidden;
+            padding: 8px 0;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        .ticker-item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        @keyframes marquee {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 253, 240, 0.85);
+            position: fixed;
+            top: 35px;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            border-bottom: 2px dashed #FFC6FF;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #FF8FAB;
+            letter-spacing: 0.5px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links li a {
+            color: #5D4E6D;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #FF8FAB;
+        }
+        .btn-reg {
+            background: #FF8FAB;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white !important;
+        }
+
+        /* Layout Utama */
+        .content-wrapper {
+            padding: 160px 8% 60px;
+            min-height: calc(100vh - 60px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: #FF8FAB;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #7A6F87;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        /* Container per Mata Pelajaran */
+        .subject-section {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            border: 2px solid #FFC6FF;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 0px #FFC6FF;
+        }
+
+        .subject-title {
+            font-size: 1.4rem;
+            color: #FF8FAB;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-align: left;
+            border-bottom: 2px dashed #FFF0F5;
+            padding-bottom: 5px;
+        }
+
+        /* Grid untuk 2 Foto berjejer */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .photo-box {
+            position: relative;
+            height: 220px;
+            background: #FFFDF0;
+            border: 2px dashed #FFC6FF;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-box:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Label Teks di pojok bawah foto */
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 240, 245, 0.9);
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #FF7096;
+            text-align: left;
+        }
+
+        .placeholder-text {
+            color: #FF8FAB;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.85rem;
+            color: #A397B4;
+            background: #FFFEEA;
+            border-top: 1px solid rgba(255, 198, 255, 0.3);
+        }
+
+        /* Responsif untuk HP */
+        @media (max-width: 768px) {
+            h2 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .photo-grid { grid-template-columns: 1fr; } /* Kalau di HP jadi atas-bawah */
+            .photo-box { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">📸 Documentation of my TKJ learning journey...</span>
+            <span class="ticker-item">✨ Practice makes perfect, lab diaries online!</span>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">🌸NazZuwa</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cv.html">My CV</a></li>
+            <li><a href="gallery.html" class="active">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="register.html" class="btn-reg">Join Class</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-wrapper">
+        <h2>My Lab Diaries 📸</h2>
+        <p class="subtitle">Here are snapshots from my productive vocational classes!</p>
+
+        <div class="subject-section">
+            <div class="subject-title">🌸 Jaringan Kabel & Jaringan Nirkabel (KJS)</div>
+            <div class="photo-grid">
+                <div class="photo-box">
+                    <img src="rakit.jpg" alt="Praktik KJS 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">KJS Photo 1 🛠️</div>
+                    <div class="photo-label">Identifying n installing motherboard components</div>
+                </div>
+                <div class="photo-box">
+                    <img src="rakit2.jpg" alt="Praktik KJS 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">KJS Photo 2 📶</div>
+                    <div class="photo-label">Finishing up the hardware assembly n cable management</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-section">
+            <div class="subject-title">🌸 Administrasi Sistem Jaringan (ASKJ)</div>
+            <div class="photo-grid">
+                <div class="photo-box">
+                    <img src="askj1.png" alt="Praktik ASKJ 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">ASKJ Photo 1 🐧</div>
+                    <div class="photo-label">Setting up debian as server environment</div>
+                </div>
+                <div class="photo-box">
+                    <img src="askj2.png" alt="Praktik ASKJ 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">ASKJ Photo 2 ⚙️</div>
+                    <div class="photo-label">DHCP & DNS Server Setup</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-section">
+            <div class="subject-title">🌸 Perencanaan & Pengalamatan Jaringan (PKPJ)</div>
+            <div class="photo-grid">
+                <div class="photo-box">
+                    <img src="pkpj1.png" alt="Praktik PKPJ 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">PKPJ Photo 1 🔢</div>
+                    <div class="photo-label">Configuring physical mikrotik router via winbox</div>
+                </div>
+                <div class="photo-box">
+                    <img src="pkpj2.jpg" alt="Praktik PKPJ 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">PKPJ Photo 2 🗺️</div>
+                    <div class="photo-label">Managing local networks n wireless parameters</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-section">
+            <div class="subject-title">🌸 Mata Pelajaran Pilihan (Mapil)</div>
+            <div class="photo-grid">
+                <div class="photo-box">
+                    <img src="mapil1.png" alt="Praktik Mapil 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">Mapil Photo 1 💻</div>
+                    <div class="photo-label">Basic Web Design (HTML/CSS)</div>
+                </div>
+                <div class="photo-box">
+                    <img src="mapil2.png" alt="Praktik Mapil 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">Mapil Photo 2 ✨</div>
+                    <div class="photo-label">Building this live portofolio from scratch</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-section">
+            <div class="subject-title">🌸 Teknologi Jaringan Kabel & Nirkabel (TJKN)</div>
+            <div class="photo-grid">
+                <div class="photo-box">
+                    <img src="fb3.png" alt="Praktik TJKN 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">TJKN Photo 1 🔌</div>
+                    <div class="photo-label">Handling n understanding fiber optic cables</div>
+                </div>
+                <div class="photo-box">
+                    <img src="cs1.png" alt="Praktik TJKN 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">TJKN Photo 2 ⚡</div>
+                    <div class="photo-label">Learning basic telecom infrastructure principles</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NazZuwa. Built with love and high bandwidth.</p>
+    </footer>
+
+</body>
+</html>

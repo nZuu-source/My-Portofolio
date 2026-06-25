@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hii✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS TEMA TKJ GIRLY (PINK & SOFT YELLOW) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #FFFDF0; /* Soft Yellow Background */
+            color: #5D4E6D; /* Warna teks ungu gelap pastel agar kontras */
+            overflow-x: hidden;
+        }
+
+        /* Running Text Merah Muda Gemas */
+        .ticker-wrap {
+            width: 100%;
+            background: #FFB7B2; /* Pastel Pink */
+            overflow: hidden;
+            padding: 8px 0;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        .ticker-item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        @keyframes marquee {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 253, 240, 0.85);
+            position: fixed;
+            top: 35px;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            border-bottom: 2px dashed #FFC6FF;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #FF8FAB;
+            letter-spacing: 0.5px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links li a {
+            color: #5D4E6D;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #FF8FAB;
+        }
+        .btn-reg {
+            background: #FF8FAB;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white !important;
+            transition: 0.3s ease;
+        }
+        .btn-reg:hover {
+            background: #FF7096;
+            box-shadow: 0 4px 10px rgba(255, 143, 171, 0.4);
+        }
+
+        /* Tata Letak Konten Utama */
+        .content-wrapper {
+            padding: 160px 8% 60px;
+            min-height: calc(100vh - 60px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #FF8FAB;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        .highlight {
+            color: #FFB7B2;
+        }
+        p.intro {
+            font-size: 1.15rem;
+            max-width: 650px;
+            color: #7A6F87;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        /* Tombol Interaktif */
+        .pink-btn {
+            background: #FF8FAB;
+            color: white;
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 143, 171, 0.4);
+            transition: 0.3s ease;
+            display: inline-block;
+        }
+        .pink-btn:hover {
+            transform: translateY(-3px);
+            background: #FF7096;
+            box-shadow: 0 8px 20px rgba(255, 143, 171, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.85rem;
+            color: #A397B4;
+            background: #FFFEEA;
+            border-top: 1px solid rgba(255, 198, 255, 0.3);
+        }
+
+        /* Responsif untuk HP */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            p.intro { font-size: 1rem; }
+            .nav-links { display: none; } /* Menyembunyikan menu di HP agar tetap rapi */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">💻 Ping! Welcome to my cute tech space...</span>
+            <span class="ticker-item">🌸 Stepping into the world of Networking, Servers, and Fiber Optics!</span>
+            <span class="ticker-item">✨ "High speed connection, low key vibes."</span>
+            <span class="ticker-item">🛠️ Packet Tracer is my playground!</span>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">🌸NazZuwa</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="cv.html">My CV</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="register.html" class="btn-reg">Join Class</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-wrapper">
+        <h1>Ping! I'm <span class="highlight">Nazwa 👋</span>!</h1>
+        <p class="intro">Welcome to my personal portfolio! I'm a TKJ student who loves blending cute aesthetics with technical networking stuff. Take a look around at my skills, school projects, and daily lab diaries! 💻🎀!</p>
+        <a href="gallery.html" class="pink-btn">See My Tech Activities ✨</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NazZuwa. Built with love and high bandwidth.</p>
+    </footer>
+
+</body>
+</html>
